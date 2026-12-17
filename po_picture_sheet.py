@@ -620,7 +620,9 @@ def main(argv=None):
 
     # A second sheet, "Print", with only what the picker reads and a picture
     # big enough to look at. The purchase order sheet above is left as it is.
-    header_columns = {name_by_column[column]: column for column in name_by_column}
+    # Header names are matched case-insensitively, so "MRP" in the order still
+    # fills the "Mrp" column on the print sheet.
+    header_columns = {normalise(name_by_column[column]): column for column in name_by_column}
 
     # The order number, so a printed page can be traced back to its PO.
     po_number = ""
@@ -661,7 +663,7 @@ def main(argv=None):
         source_row = header_row + number
         target_row = header_row_print + number
         for index, (name, _) in enumerate(PRINT_COLUMNS, start=1):
-            column = header_columns.get(name)
+            column = header_columns.get(normalise(name))
             value = sheet.cell(row=source_row, column=column).value if column else None
             cell = print_sheet.cell(row=target_row, column=index, value=value)
             cell.alignment = Alignment(vertical="center", wrap_text=True)
