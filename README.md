@@ -2,7 +2,7 @@
 
 A purchase order goes in. A printable picking sheet comes out, with the product photo on every row, so the warehouse stops retyping order lines into barcode entry.
 
-![The Print sheet, rendered from the sample order in this repo](print-sheet.png)
+![The Print sheet, rendered from the sample order in this repo](picking-sheet.png)
 
 ```
 python3 po_picture_sheet.py samples/PO-SAMPLE-1001.xlsx --master samples/item-master-sample.csv --out out/sample.xlsx
